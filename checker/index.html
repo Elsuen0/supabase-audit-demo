@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supabase RLS quick check</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Supabase RLS quick check</h1>
+    <p class="lead">Checks whether your tables answer to the public anon key while logged out.
+      Use it on <strong>your own project only</strong>. Nothing is stored; requests go straight from your browser to Supabase.</p>
+
+    <form id="form">
+      <label>Project URL
+        <input id="url" type="url" placeholder="https://xxxx.supabase.co" required>
+      </label>
+      <label>Anon (public) key
+        <input id="key" type="text" placeholder="eyJ..." required>
+      </label>
+      <label>Tables (comma separated)
+        <input id="tables" type="text" placeholder="profiles, tasks, orders" required>
+      </label>
+      <button type="submit">Run check</button>
+    </form>
+
+    <section id="results" aria-live="polite"></section>
+    <p class="note">The check only reads one row per table and never displays the data. "Readable" means a logged-out visitor can read that table.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
